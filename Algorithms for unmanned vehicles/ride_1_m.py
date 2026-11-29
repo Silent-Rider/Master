@@ -10,14 +10,14 @@ class Ride1MTaskSolution(TaskSolution):
 
     def solve(self):
         target_angle = 0
-        self.rotate_to_road(target_angle)
+        self.rotate(target_angle)
         print("Машинка повернулась к дороге")
 
         target_distance = 1.0
         self.drive(target_distance)
         print("Машинка проехала 1 метр")
 
-    def rotate_to_road(self, target_angle):
+    def rotate(self, target_angle):
         env = self.env
         while True:
             diff = target_angle - env.cur_angle
