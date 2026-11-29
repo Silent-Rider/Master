@@ -1,8 +1,6 @@
 import math
-
 import numpy as np
 from gym_duckietown.tasks.task_solution import TaskSolution
-
 
 class Ride1MTaskSolution(TaskSolution):
 
