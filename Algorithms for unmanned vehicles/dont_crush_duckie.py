@@ -13,7 +13,7 @@ class DontCrushDuckieTaskSolution(TaskSolution):
         env = self.env
 
         SPEED = 0.5
-        THRESHOLD = 0.1
+        THRESHOLD = 0.2
         MAX_STEPS = 3000
 
         lane_center = LaneCenterTaskSolution(self.generated_task)
