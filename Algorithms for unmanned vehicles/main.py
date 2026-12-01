@@ -23,9 +23,11 @@ if __name__ == "__main__":
     # ride_3_m_duckiebot
     task_generator.generate_task(map_name='straight_road_with_side_floor_duckiebot', initial_pose=(0, 1))
 
-    # solution = NoMoveTaskSolution(task_generator.generated_task)
-    # solution = Ride1MTaskSolution(task_generator.generated_task)
-    # solution = LaneCenterTaskSolution(task_generator.generated_task)
-    # solution = DontCrushDuckieTaskSolution(task_generator.generated_task)
-    solution = Ride3MDuckiebotTaskSolution(task_generator.generated_task)
+    generated_task = task_generator.generated_task
+
+    # solution = NoMoveTaskSolution(generated_task)
+    # solution = Ride1MTaskSolution(generated_task)
+    # solution = LaneCenterTaskSolution(generated_task)
+    # solution = DontCrushDuckieTaskSolution(generated_task)
+    solution = Ride3MDuckiebotTaskSolution(generated_task, True)
     solution.solve()
