@@ -6,7 +6,7 @@ from gym_duckietown.tasks.task_solution import TaskSolution
 
 class Ride3MDuckiebotTaskSolution(TaskSolution):
 
-    def __init__(self, generated_task, need_init=False, target_distance=3.5,
+    def __init__(self, generated_task, need_init=False, target_distance=3.0,
                  threshold = 0.008, base_speed=0.5, stop_frac=0.07):
         super().__init__(generated_task)
         self.env = self.generated_task['env']
