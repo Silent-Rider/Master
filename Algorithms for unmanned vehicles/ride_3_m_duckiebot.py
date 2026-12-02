@@ -15,7 +15,7 @@ class Ride3MDuckiebotTaskSolution(TaskSolution):
             self.env.unwrapped.cur_angle = 0.0
         self.target_distance = target_distance
         self.threshold = threshold
-        self.cruise_speed = base_speed
+        self.base_speed = base_speed
         self.stop_frac = stop_frac
 
     def solve(self):
@@ -47,7 +47,7 @@ class Ride3MDuckiebotTaskSolution(TaskSolution):
         # порог видимости бота
         lo = self.threshold
         k = float(np.clip((self.stop_frac - frac) / (self.stop_frac - lo), 0.0, 1.0))
-        return min(self.cruise_speed * k, remaining * 15 + 0.1)
+        return min(self.base_speed * k, remaining * 15 + 0.1)
 
     def rotate(self, target_angle):
         env = self.env
