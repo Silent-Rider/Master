@@ -1,11 +1,11 @@
-from gym_duckietown.tasks.task_solution import TaskSolution
-import math
 import cv2
 import numpy as np
+from gym_duckietown.tasks.task_solution import TaskSolution
+
 
 class DontCrushPedestrianTaskSolution(TaskSolution):
 
-    def __init__(self, generated_task, need_init=False, threshold=0.05, base_speed=0.5, stop_frac=0.2):
+    def __init__(self, generated_task, need_init=False, threshold=0.06, base_speed=0.7, stop_frac=0.2):
         super().__init__(generated_task)
         self.env = self.generated_task['env']
         if need_init:
@@ -15,7 +15,7 @@ class DontCrushPedestrianTaskSolution(TaskSolution):
             coordinates = self.generated_task['target_coordinates'][-1]
         else:
             coordinates = [5.02, 0., 0.9945]
-        self.target_coordinates = np.array([coordinates[0], coordinates[2]])
+        self.target_x = coordinates[0]
         self.threshold = threshold
         self.base_speed = base_speed
         self.stop_frac = stop_frac
@@ -26,9 +26,9 @@ class DontCrushPedestrianTaskSolution(TaskSolution):
         obs, _, _, _ = env.step([0, 0])
 
         while True:
-            cur_pos = np.array([env.cur_pos[0], env.cur_pos[2]])
+            x = env.cur_pos[0]
 
-            remaining = np.linalg.norm(self.target_coordinates - cur_pos)
+            remaining = self.target_x - x
             if remaining <= 0.0:
                 break
 
