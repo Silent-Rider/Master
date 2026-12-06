@@ -7,6 +7,7 @@ from ride_3_m_duckiebot import *
 from trafficlight import *
 from dont_crush_duckie import *
 from roundtrip import *
+from random_map import *
 from gym_duckietown.tasks.default.task_generator import DefaultTaskGenerator
 
 if __name__ == "__main__":
@@ -34,7 +35,10 @@ if __name__ == "__main__":
     # generator.generate_task(map_name='straight_road_with_side_floor_pedestrians', initial_pose=(0, 1))
 
     # roundtrip
-    generator.generate_task(map_name='straight_road_10_tiles_no_start_tile')
+    # generator.generate_task(map_name='straight_road_10_tiles_no_start_tile')
+
+    #random_map
+    generator.generate_task(map_name='random_map')
 
     generated_task = generator.generated_task
 
@@ -45,6 +49,7 @@ if __name__ == "__main__":
     # solution = Ride3MDuckiebotTaskSolution(generated_task, True)
     # solution = TrafficlightTaskSolution(generated_task, True)
     # solution = DontCrushPedestrianTaskSolution(generated_task, True)
-    solution = RoundtripTaskSolution(generated_task)
+    # solution = RoundtripTaskSolution(generated_task)
+    solution = RandomMapTaskSolution(generated_task)
 
     solution.solve()
