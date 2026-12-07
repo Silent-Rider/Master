@@ -10,19 +10,19 @@ class RandomMapTaskSolution(TaskSolution):
         self.tile_size = getattr(self.env, 'road_tile_size')
         self.base_speed = base_speed
         self.drivable_cells = {
-            tuple(t['coords']) for t in self.env.grid if t['drivable']
+            t['coords'] for t in self.env.grid if t['drivable']
         }
 
         if 'target_coordinates' in self.generated_task:
             c = self.generated_task['target_coordinates'][0]
-            self.target = (c[0], c[2])
+            self.target_pos = (c[0], c[2])
         else:
-            self.target = (6.5 * self.tile_size, 9.5 * self.tile_size)
+            self.target_pos = (6.5 * self.tile_size, 9.5 * self.tile_size)
 
     def solve(self):
         env = self.env
         start = self.tile(env.cur_pos[0], env.cur_pos[2])
-        goal = self.tile(*self.target)
+        goal = self.tile(*self.target_pos)
         path = self.astar(start, goal)
         print("start:", start, "goal:", goal, "path:", path)
         if path is None:
@@ -32,7 +32,7 @@ class RandomMapTaskSolution(TaskSolution):
 
         for (i, j) in path[1:-1]:
             self.go_to((i + 0.5) * self.tile_size, (j + 0.5) * self.tile_size, reach=0.12)
-        self.go_to(self.target[0], self.target[1], reach=0.05)
+        self.go_to(self.target_pos[0], self.target_pos[1], reach=0.05)
 
         env.step([0, 0])
         env.render()
@@ -40,11 +40,15 @@ class RandomMapTaskSolution(TaskSolution):
     def tile(self, x, z):
         return int(x // self.tile_size), int(z // self.tile_size)
 
-    def astar(self, start, goal):
+    def astar(self, start: tuple, goal: tuple):
+        # heuristic - эвристика
         h = lambda c: abs(c[0] - goal[0]) + abs(c[1] - goal[1])
-        g = {start: 0}
-        prev = {start: None}
+        # стоимость достижения тайла из начального
+        g: dict[tuple, float] = {start: 0}
+        prev: dict[tuple, tuple | None] = {start: None}
+        # priority queue
         heap = [(h(start), start)]
+
         while heap:
             _, cur = heapq.heappop(heap)
             if cur == goal:
