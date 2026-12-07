@@ -10,7 +10,7 @@ class RandomMapTaskSolution(TaskSolution):
         self.tile_size = getattr(self.env, 'road_tile_size')
         self.base_speed = base_speed
         self.drivable_cells = {
-            t['coords'] for t in self.env.grid if t['drivable']
+            t['coords'] for t in self.env._grid if t['drivable']
         }
 
         if 'target_coordinates' in self.generated_task:
