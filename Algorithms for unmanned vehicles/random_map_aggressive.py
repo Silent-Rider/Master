@@ -91,7 +91,7 @@ class RandomMapAggressiveTaskSolution(TaskSolution):
 
             s = self.speed_from_red_fraction(obs)
             v = max(0.1, self.base_speed * k) * s
-            env.step([v, omega])
+            obs, _, _, _ = env.step([v, omega])
             env.render()
 
     def speed_from_red_fraction(self, obs):

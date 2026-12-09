@@ -8,7 +8,7 @@ from trafficlight import *
 from dont_crush_duckie import *
 from roundtrip import *
 from random_map import *
-from random_map_aggresive import *
+from random_map_aggressive import *
 from gym_duckietown.tasks.default.task_generator import DefaultTaskGenerator
 
 if __name__ == "__main__":
@@ -42,7 +42,7 @@ if __name__ == "__main__":
     # generator.generate_task(map_name='random_map')
 
     # random_map_aggressive
-    generator.generate_task(map_name='random_map')
+    generator.generate_task(map_name='random_map_aggressive')
 
     generated_task = generator.generated_task
 
