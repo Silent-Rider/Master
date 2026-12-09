@@ -42,7 +42,7 @@ if __name__ == "__main__":
     # generator.generate_task(map_name='random_map')
 
     # random_map_aggressive
-    generator.generate_task(map_name='random_map_aggressive')
+    generator.generate_task(map_name='random_map')
 
     generated_task = generator.generated_task
 

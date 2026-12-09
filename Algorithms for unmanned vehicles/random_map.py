@@ -9,8 +9,11 @@ class RandomMapTaskSolution(TaskSolution):
         self.env = self.generated_task['env']
         self.tile_size = getattr(self.env, 'road_tile_size')
         self.base_speed = base_speed
-        self.drivable_cells = {
-            t['coords'] for t in self.env._grid if t['drivable']
+        self.drivable_tiles = {
+            (i, j)
+            for i in range(self.env.grid_width)
+            for j in range(self.env.grid_height)
+            if self.env._get_tile(i, j)['drivable']
         }
 
         if 'target_coordinates' in self.generated_task:
@@ -59,7 +62,7 @@ class RandomMapTaskSolution(TaskSolution):
                 return path[::-1]
             for di, dj in ((0, -1), (1, 0), (0, 1), (-1, 0)):
                 n = (cur[0] + di, cur[1] + dj)
-                if n not in self.drivable_cells:
+                if n not in self.drivable_tiles:
                     continue
                 if g[cur] + 1 < g.get(n, math.inf):
                     g[n] = g[cur] + 1

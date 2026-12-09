@@ -1,18 +1,23 @@
 from gym_duckietown.tasks.task_solution import TaskSolution
 import math
 import heapq
+import numpy as np
+import cv2
 
 class RandomMapAggressiveTaskSolution(TaskSolution):
 
-    def __init__(self, generated_task, threshold = 0.008, base_speed=0.5, stop_frac=0.07):
+    def __init__(self, generated_task, threshold = 0.05, base_speed=0.5, stop_frac=0.2):
         super().__init__(generated_task)
         self.env = self.generated_task['env']
         self.tile_size = getattr(self.env, 'road_tile_size')
         self.threshold = threshold
         self.base_speed = base_speed
         self.stop_frac = stop_frac
-        self.drivable_cells = {
-            t['coords'] for t in self.env._grid if t['drivable']
+        self.drivable_tiles = {
+            (i, j)
+            for i in range(self.env.grid_width)
+            for j in range(self.env.grid_height)
+            if self.env._get_tile(i, j)['drivable']
         }
 
         if 'target_coordinates' in self.generated_task:
@@ -32,8 +37,8 @@ class RandomMapAggressiveTaskSolution(TaskSolution):
             env.render()
             return
 
-        for (i, j) in path[1:-1]:
-            self.go_to((i + 0.5) * self.tile_size, (j + 0.5) * self.tile_size, reach=0.12)
+        for x, z in self.lane_points(path):
+            self.go_to(x, z, reach=0.06)
         self.go_to(self.target_pos[0], self.target_pos[1], reach=0.05)
 
         env.step([0, 0])
@@ -61,7 +66,7 @@ class RandomMapAggressiveTaskSolution(TaskSolution):
                 return path[::-1]
             for di, dj in ((0, -1), (1, 0), (0, 1), (-1, 0)):
                 n = (cur[0] + di, cur[1] + dj)
-                if n not in self.drivable_cells:
+                if n not in self.drivable_tiles:
                     continue
                 if g[cur] + 1 < g.get(n, math.inf):
                     g[n] = g[cur] + 1
@@ -85,7 +90,7 @@ class RandomMapAggressiveTaskSolution(TaskSolution):
             k = 1 - abs(omega) / 3.0
 
             s = self.speed_from_red_fraction(obs)
-            v = max(0.1, self.base_speed * k * s)
+            v = max(0.1, self.base_speed * k) * s
             env.step([v, omega])
             env.render()
 
@@ -104,3 +109,32 @@ class RandomMapAggressiveTaskSolution(TaskSolution):
         red_fraction = np.count_nonzero(mask) / mask.size
         r = (self.stop_frac - red_fraction) / (self.stop_frac - self.threshold)
         return float(np.clip(r, 0.0, 1.0))
+
+    def edge_mid(self, tile, toward):
+        # середина грани тайла, обращённой к соседнему тайлу toward
+        x = (tile[0] + 0.5) * self.tile_size + (toward[0] - tile[0]) * self.tile_size * 0.5
+        z = (tile[1] + 0.5) * self.tile_size + (toward[1] - tile[1]) * self.tile_size * 0.5
+        return x, z
+
+    def lane_points(self, path, samples=6):
+        points = []
+        cur_pos = (self.env.cur_pos[0], self.env.cur_pos[2])
+        for k, tile in enumerate(path):
+            if k == len(path) - 1:
+                break
+
+            entry = self.edge_mid(tile, path[k - 1]) if k > 0 else cur_pos
+            exit = self.edge_mid(tile, path[k + 1])
+
+            curves = self.env._get_tile(*tile)['curves']
+            # выбор лучшего набора из 4 опорных точек
+            best = min(curves, key=lambda c: math.hypot(c[0][0] - entry[0], c[0][2] - entry[1])
+                                             + math.hypot(c[3][0] - exit[0], c[3][2] - exit[1]))
+            # куб. кривая Безье
+            for s in range(1, samples + 1):
+                t = s / samples
+                # полиномы Бернштейна
+                b = [(1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t ** 2, t ** 3]
+                points.append((sum(b[m] * best[m][0] for m in range(4)),
+                               sum(b[m] * best[m][2] for m in range(4))))
+        return points
