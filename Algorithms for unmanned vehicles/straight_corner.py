@@ -104,4 +104,9 @@ class StraightCornerTaskSolution(TaskSolution):
                 b = [(1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t ** 2, t ** 3]
                 points.append((sum(b[m] * best[m][0] for m in range(4)),
                                sum(b[m] * best[m][2] for m in range(4))))
+
+            if k == 0:
+                closest_idx = min(range(len(points)),
+                              key=lambda i: math.hypot(points[i][0] - cur_pos[0], points[i][1] - cur_pos[1]))
+                points = points[closest_idx + 1:]
         return points
