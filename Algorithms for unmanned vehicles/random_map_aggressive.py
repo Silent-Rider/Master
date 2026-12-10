@@ -6,7 +6,7 @@ import cv2
 
 class RandomMapAggressiveTaskSolution(TaskSolution):
 
-    def __init__(self, generated_task, threshold = 0.05, base_speed=0.5, stop_frac=0.2):
+    def __init__(self, generated_task, threshold = 0.05, base_speed=0.5, stop_frac=0.15):
         super().__init__(generated_task)
         self.env = self.generated_task['env']
         self.tile_size = getattr(self.env, 'road_tile_size')

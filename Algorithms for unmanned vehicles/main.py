@@ -9,6 +9,7 @@ from dont_crush_duckie import *
 from roundtrip import *
 from random_map import *
 from random_map_aggressive import *
+from straight_corner import *
 from gym_duckietown.tasks.default.task_generator import DefaultTaskGenerator
 
 if __name__ == "__main__":
@@ -42,7 +43,10 @@ if __name__ == "__main__":
     # generator.generate_task(map_name='random_map')
 
     # random_map_aggressive
-    generator.generate_task(map_name='random_map_aggressive')
+    # generator.generate_task(map_name='random_map_aggressive')
+
+    #straight_corner
+    generator.generate_task(map_name='udem1', initial_pose=(4, 1))
 
     generated_task = generator.generated_task
 
@@ -55,6 +59,7 @@ if __name__ == "__main__":
     # solution = DontCrushPedestrianTaskSolution(generated_task, True)
     # solution = RoundtripTaskSolution(generated_task)
     # solution = RandomMapTaskSolution(generated_task)
-    solution = RandomMapAggressiveTaskSolution(generated_task)
+    # solution = RandomMapAggressiveTaskSolution(generated_task)
+    solution = StraightCornerTaskSolution(generated_task)
 
     solution.solve()
