@@ -24,7 +24,7 @@ class TrafficlightTaskSolution(TaskSolution):
         env = self.env
         while env.cur_pos[0] < self.target_x:
             x = env.cur_pos[0]
-            while self.lights and x > self.lights[0].pos[0] + self.before_dist:
+            while self.lights and x > self.lights[0].pos[0]:
                 self.lights.pop(0)
 
             s = self.calculate_speed()

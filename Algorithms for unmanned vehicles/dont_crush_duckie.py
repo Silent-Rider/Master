@@ -42,6 +42,7 @@ class DontCrushDuckieTaskSolution(TaskSolution):
         env.render()
 
     def yellow_fraction(self, obs):
+        # гарантирует что массив лежит в памяти непрерывным блоком
         img = np.ascontiguousarray(obs)
         h, w = img.shape[:2]
 

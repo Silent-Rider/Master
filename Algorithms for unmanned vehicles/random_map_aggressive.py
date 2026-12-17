@@ -6,7 +6,7 @@ import cv2
 
 class RandomMapAggressiveTaskSolution(TaskSolution):
 
-    def __init__(self, generated_task, threshold = 0.05, base_speed=0.5, stop_frac=0.15):
+    def __init__(self, generated_task, threshold = 0.05, base_speed=0.5, stop_frac=0.12):
         super().__init__(generated_task)
         self.env = self.generated_task['env']
         self.tile_size = getattr(self.env, 'road_tile_size')
@@ -111,7 +111,6 @@ class RandomMapAggressiveTaskSolution(TaskSolution):
         return float(np.clip(r, 0.0, 1.0))
 
     def edge_mid(self, tile, toward):
-        # середина грани тайла, обращённой к соседнему тайлу toward
         x = (tile[0] + 0.5) * self.tile_size + (toward[0] - tile[0]) * self.tile_size * 0.5
         z = (tile[1] + 0.5) * self.tile_size + (toward[1] - tile[1]) * self.tile_size * 0.5
         return x, z
@@ -130,11 +129,17 @@ class RandomMapAggressiveTaskSolution(TaskSolution):
             # выбор лучшего набора из 4 опорных точек
             best = min(curves, key=lambda c: math.hypot(c[0][0] - entry[0], c[0][2] - entry[1])
                                              + math.hypot(c[3][0] - exit[0], c[3][2] - exit[1]))
-            # куб. кривая Безье
+            # кривая Безье
             for s in range(1, samples + 1):
                 t = s / samples
                 # полиномы Бернштейна
                 b = [(1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t ** 2, t ** 3]
                 points.append((sum(b[m] * best[m][0] for m in range(4)),
                                sum(b[m] * best[m][2] for m in range(4))))
+
+            if k == 0:
+                closest_idx = min(range(len(points)),
+                              key=lambda i: math.hypot(points[i][0] - cur_pos[0], points[i][1] - cur_pos[1]))
+                points = points[closest_idx + 1:]
+
         return points

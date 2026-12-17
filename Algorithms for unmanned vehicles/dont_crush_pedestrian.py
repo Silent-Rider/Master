@@ -5,7 +5,7 @@ from gym_duckietown.tasks.task_solution import TaskSolution
 
 class DontCrushPedestrianTaskSolution(TaskSolution):
 
-    def __init__(self, generated_task, need_init=False, threshold=0.06, base_speed=0.7, stop_frac=0.2):
+    def __init__(self, generated_task, need_init=False, threshold=0.06, base_speed=0.52, stop_frac=0.2):
         super().__init__(generated_task)
         self.env = self.generated_task['env']
         if need_init:
@@ -14,7 +14,7 @@ class DontCrushPedestrianTaskSolution(TaskSolution):
         if 'target_coordinates' in self.generated_task:
             coordinates = self.generated_task['target_coordinates'][-1]
         else:
-            coordinates = [5.02, 0., 0.9945]
+            coordinates = [9.02, 0., 0.]
         self.target_x = coordinates[0]
         self.threshold = threshold
         self.base_speed = base_speed

@@ -45,13 +45,13 @@ if __name__ == "__main__":
     # generator.generate_task(map_name='random_map')
 
     # random_map_aggressive
-    # generator.generate_task(map_name='random_map_aggressive')
+    generator.generate_task(map_name='random_map_aggressive')
 
     #straight_corner & left_corner
     # generator.generate_task(map_name='udem1', initial_pose=(4, 1))
 
     #right_corner
-    generator.generate_task(map_name='udem1', initial_pose=(3, 2))
+    # generator.generate_task(map_name='udem1', initial_pose=(3, 2))
 
     generated_task = generator.generated_task
 
@@ -64,9 +64,9 @@ if __name__ == "__main__":
     # solution = DontCrushPedestrianTaskSolution(generated_task, True)
     # solution = RoundtripTaskSolution(generated_task)
     # solution = RandomMapTaskSolution(generated_task)
-    # solution = RandomMapAggressiveTaskSolution(generated_task)
+    solution = RandomMapAggressiveTaskSolution(generated_task)
     # solution = StraightCornerTaskSolution(generated_task)
     # solution = LeftCornerTaskSolution(generated_task)
-    solution = RightCornerTaskSolution(generated_task)
+    # solution = RightCornerTaskSolution(generated_task)
 
     solution.solve()
